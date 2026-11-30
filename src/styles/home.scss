@@ -1,0 +1,43 @@
+:root{
+
+    --primary-color: black;
+
+}
+
+*, *::before, *::after{
+    margin: 0;
+    padding: 0;
+}
+
+body,
+body :not(input):not(textarea):not([contenteditable="true"]) {
+    cursor: url('/cursor.svg') 3 2, auto;
+}
+
+button {
+    cursor: pointer;
+}
+
+*{
+    color: var(--primary-color);
+}
+
+input{
+    &:focus{
+        color:var(--primary-color);
+    }
+
+    
+}
+
+#root{
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    .box{
+        flex: 1;
+        // background-color: red;
+
+        padding: 1rem;
+    }
+}
