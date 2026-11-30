@@ -16,23 +16,74 @@ export default function Home() {
       setNum(value);
   }
 
-  console.warn(numArr);
+  // console.warn(numArr);
 
   const handleMean = ()=>{
       if(numArr.length < 3){
         return alert('atleast add 3 numbers');
       }
 
-      let sum=0;
-      for(let i=0; i<numArr.length; i++){
-          sum += Number(numArr[i]);
+      const filteredArr = numArr.filter((val)=>{
+        const trimmed = val.trim();
+        return trimmed !== '' && Number.isFinite(Number(trimmed));
+      });
+
+      //console.warn(filteredArr);
+
+      if(filteredArr.length < 3){
+          return alert('atleast add 3 numbers');
       }
 
-      let mean = Math.trunc(sum / numArr.length);
+      let sum=0;
+      for(let i=0; i<filteredArr.length; i++){
+          sum += Number(filteredArr[i]);
+      }
 
-      setIsEven(mean % 2 === 0);
-      setMeanAverage(mean);
+      let mean = sum / filteredArr.length;
+      let roundedMean = Math.round(mean);
+      setMeanAverage(roundedMean);
+
+
+      if(!Number.isFinite(mean)){
+        alert('Not a number');
+
+        setNum('');
+        setNumArr([]);
+        setMeanAverage(undefined);
+
+        return ;
+      }
+
+      // const oddEven = meanAverage !== undefined && meanAverage % 2 === 0;
+      setIsEven(Math.round(mean) % 2 === 0);
+
       return;
+
+
+
+      // console.warn( meanAverage !== undefined && meanAverage % 2 === 0 );
+
+      // return;
+
+
+      // let isNumber = Number.isFinite(meanAverage) ? true : false;
+      // console.warn(isNumber);
+      
+      // let oddEven = isNumber ? meanAverage % 2 === 0 : alert('Not a number');
+      // setIsEven( oddEven );
+
+      // return;
+      
+
+      //console.warn(mean);
+
+
+
+      // let mean = Math.trunc(sum / numArr.length);
+
+      // setIsEven(mean % 2 === 0);
+      // setMeanAverage(mean);
+      // return;
   }
 
 
@@ -69,7 +120,16 @@ export default function Home() {
       <br />
 
       <span>
-        [ { numArr.join(', ') } ]
+        [ 
+          { 
+              numArr.filter((n)=>{
+                  const trimmed = n.trim();
+                  return trimmed !== '' && Number.isFinite(Number(n));
+              }).join(', ')
+            
+            // numArr.join(', ') 
+          } 
+        ]
       </span>
 
 
