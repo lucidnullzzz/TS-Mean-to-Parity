@@ -1,1 +1,1 @@
-#
+![Numkit demo](./public/demo.gif)
