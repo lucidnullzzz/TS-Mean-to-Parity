@@ -91,35 +91,50 @@ export default function Home() {
   return (
     <div className="box" style={{ color: "black" }}>
 
-      <input type="text" value={num} onChange={handleNumVal}  />
-      <button onClick={()=>{
+     <div style={{
+      display:'flex',
+      gap:'1rem'
+     }}>
 
-        if(num !== undefined && num !== ''){
-          // setNumArr((prev)=>[...prev, num]);
+         <input type="text" value={num} onChange={handleNumVal}  />
 
-          setNumArr((prev)=>[...prev, num]);
-          setNum('');
 
-          return;
-        }
+          <div>
 
-        return alert('add a number');
+        <button onClick={()=>{
 
-      }}> add </button>
+            if(num !== undefined && num !== ''){
+              // setNumArr((prev)=>[...prev, num]);
 
-      <button onClick={handleMean}> mean </button>
+              setNumArr((prev)=>[...prev, num]);
+              setNum('');
 
-      {/* <span> num: { numArr } </span> */}
+              return;
+            }
 
-      <button onClick={()=>{
-        setNum('');
-        setNumArr([]);
-        setMeanAverage(undefined);
-      }}> reset </button>
+            return alert('add a number');
+
+          }}> add </button>
+
+          <button onClick={handleMean}> mean </button>
+
+          {/* <span> num: { numArr } </span> */}
+
+          <button onClick={()=>{
+            setNum('');
+            setNumArr([]);
+            setMeanAverage(undefined);
+          }}> reset </button>
+
+          </div>
+
+     </div>
 
       <br />
 
-      <span>
+      <span style={{
+        fontFamily:'monospace'
+      }}>
         [ 
           { 
               numArr.filter((n)=>{
@@ -134,20 +149,30 @@ export default function Home() {
 
 
 
-      <br />
+      <div style={{
+        paddingTop:'0.5rem'
+      }}>
 
-      
-      { meanAverage !== undefined && (
-          <p>
-            <span>
-              { meanAverage }
-            </span>
+          { meanAverage !== undefined && (
+            <p style={{
+              display:'flex',
+              gap:'0.3rem'
+            }}>
+              <span>
+                { meanAverage }
+              </span>
 
-            <br />
 
-            <span> { isEven ? 'Even' : 'Odd' } </span>
-          </p>
-      ) }
+              <span>
+                is
+              </span>
+
+
+              <span> { isEven ? 'Even' : 'Odd' } </span>
+            </p>
+        ) }
+
+      </div>
 
     </div>
   );
